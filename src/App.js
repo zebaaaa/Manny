@@ -1,23 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import './index.css';
+import { Intro, Home, Second, Third } from './Components';
+
 
 function App() {
+  const [categories, setCategories] = useState([]);
+  const [salary, setSalary] = useState('');
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Intro />} />
+          <Route 
+            path="/Home" 
+            element={
+              <Home 
+                categories={categories} 
+                setCategories={setCategories} 
+                salary={salary} 
+                setSalary={setSalary} 
+              />
+            } 
+          />
+          <Route 
+            path="/second" 
+            element={
+              <Second 
+                categories={categories}  
+                salary={salary} 
+              />
+            } 
+          />
+          <Route path="/charts" element={<Third />} />
+        </Routes>
+      </Router>
     </div>
   );
 }
